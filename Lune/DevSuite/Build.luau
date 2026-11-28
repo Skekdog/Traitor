@@ -13,17 +13,21 @@ local Build = {}
 
 export type PlaceName = "Main" | "Test" | "Labs"
 
-local PLACE_IDS: {[PlaceName]: string} = {
-	Main = "2848381272",
-	Test = "70750259318059",
-	Labs = "118757439615813",
+local config = require("./Config")
+
+local configPlaceIds = config.ReadMap(config.Root, "place_ids")
+local PLACE_IDS: {[PlaceName]: number} = {
+	Main = config.ReadNumber(configPlaceIds, "MainPlace") or 0,
+	Test = config.ReadNumber(configPlaceIds, "TestPlace") or 0,
+	Labs = config.ReadNumber(configPlaceIds, "Labs") or 0,
 }
 
 Build.PLACE_IDS = PLACE_IDS
 
+local configUniverseIds = config.ReadMap(config.Root, "universe_ids")
 local UNIVERSE_IDS = {
-	Main = "1031123722",
-	Labs = "8817594273",
+	Main = config.ReadNumber(configUniverseIds, "Main"),
+	Labs = config.ReadNumber(configUniverseIds, "Labs"),
 }
 
 function Build.Build(place: PlaceName, shouldPublish: boolean?): ()
@@ -67,7 +71,7 @@ function Build.Build(place: PlaceName, shouldPublish: boolean?): ()
 	end
 
 	local response = net.request({
-		url = BASE_URL:gsub("{universeId}", tostring(universeId)):gsub("{placeId}", placeId),
+		url = BASE_URL:gsub("{universeId}", tostring(universeId)):gsub("{placeId}", tostring(placeId)),
 		method = "POST",
 		headers = {
 			["x-api-key"] = API_KEY,

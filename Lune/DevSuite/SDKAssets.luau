@@ -8,10 +8,13 @@ local MAPS_PATH = "Assets/Maps"
 local ASSETS_PATH = "Assets/Shared"
 local INTERACTABLES_PATH = "Source/Shared/GameDefinition/Interactables"
 
+local config = require("./Config")
+local configAssets = config.ReadMap(config.Root, "sdk_assets")
+
 local assets: PublishSDKAsset.AssetsTable = {
 	Map = {
-		TestMap = "109123324659232",
-		Facility = "126472909699829",
+		TestMap = config.ReadNumber(configAssets, "TestMap") or 0,
+		Facility = config.ReadNumber(configAssets, "Facility") or 0,
 
 		GetPath = function(name: string): string
 			local mapPath = MAPS_PATH .. "/" .. name .. ".rbxm"
@@ -22,10 +25,10 @@ local assets: PublishSDKAsset.AssetsTable = {
 	},
 
 	Gamemode = {
-		Traitor = "119447016204491",
-		Framed = "139092719483295",
-		Elimination = "81237358985439",
-		PropHunt = "108921425683278",
+		Traitor = config.ReadNumber(configAssets, "Traitor") or 0,
+		Framed = config.ReadNumber(configAssets, "Framed") or 0,
+		Elimination = config.ReadNumber(configAssets, "Elimination") or 0,
+		PropHunt = config.ReadNumber(configAssets, "PropHunt") or 0,
 
 		GetPath = function(name): string
 			local gamemodePath = GAMEMODES_PATH .. "/" .. name
@@ -40,11 +43,11 @@ local assets: PublishSDKAsset.AssetsTable = {
 		end
 	},
 
-	Items = "81535955487145",
-	Assets = "104086335415869",
-	Interactables = "114739037638623",
+	Items = config.ReadNumber(configAssets, "Items") or 0,
+	Assets = config.ReadNumber(configAssets, "Assets") or 0,
+	Interactables = config.ReadNumber(configAssets, "Interactables") or 0,
 
-	API = "117390899198330",
+	API = config.ReadNumber(configAssets, "API") or 0,
 
 	GetPath = function(name): string
 		if name == "Items" then

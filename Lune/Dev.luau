@@ -6,23 +6,14 @@ local Build = require("@devsuite/Build")
 local fs = require("@lune/fs")
 local datetime = require("@lune/datetime")
 local process = require("@lune/process")
+local config = require("@devsuite/Config")
 
-local ASCII_ART = [[
-|-----------------------------------------------------------------------|
-|                                                                       |
-|  _______   _____               _____   _______    ____    _____    _  |
-| |__   __| |  __ \      /\     |_   _| |__   __|  / __ \  |  __ \  | | |
-|    | |    | |__) |    /  \      | |      | |    | |  | | | |__) | | | |
-|    | |    |  _  /    / /\ \     | |      | |    | |  | | |  _  /  | | |
-|    | |    | | \ \   / ____ \   _| |_     | |    | |__| | | | \ \  |_| |
-|    |_|    |_|  \_\ /_/    \_\ |_____|    |_|     \____/  | |  \_| (_) |
-|                                                                       |
-|-----------------------------------------------------------------------|
-]]
+local asciiArt = config.ReadString(config.Root, "ascii_art") or ""
+local stylisedName = config.ReadString(config.Root, "stylised_name") or "Game"
 
 print()
-print(ASCII_ART)
-print("Wilkommen to the Traitor! Dev Suite.")
+print(asciiArt)
+print(`Wilkommen to the {stylisedName} Dev Suite.`)
 print()
 
 local PLACE_PATH = require("@placename")

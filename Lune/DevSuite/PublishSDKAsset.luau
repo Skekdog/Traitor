@@ -1,7 +1,7 @@
 local PublishAsset = require("@lib/PublishAsset")
 
 export type AssetsTable = {
-	[string]: string | AssetsTable,
+	[string]: number | AssetsTable,
 
 	GetPath: (name: string) -> string,
 	Cleanup: (name: string) -> ()?,
@@ -31,7 +31,7 @@ local function PublishSDKAsset(assetsTable: AssetsTable, assetName: string | "! 
 	end
 
 	for name, id in assetsTable do
-		if typeof(id) ~= "string" then
+		if typeof(id) ~= "number" then
 			if typeof(id) == "function" then
 				continue
 			end
