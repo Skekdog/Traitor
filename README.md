@@ -23,6 +23,15 @@ Spy HQ has been infiltrated by traitor spies - will you find them, or will they 
 
 Labs is a separate environment used to create and test custom assets. Data is not saved, and private servers must be used.
 
+## Branches
+
+The `main` branch is the... main development branch. There is also the `ccl` branch - this fully implements the [Luau Character Controller](https://create.roblox.com/docs/characters/character-controller-library), but has not been merged yet due to several Roblox engine bugs:
+
+- [Excessive bounciness](https://devforum.roblox.com/t/-/4754464)
+- [Active UI sinks input](https://devforum.roblox.com/t/-/4678416/6)
+- [Error on Death](https://devforum.roblox.com/t/-/4733823)
+- [Error on Platform Stand](https://devforum.roblox.com/t/-/4757763)
+
 ## Developing
 
 ### Setup
