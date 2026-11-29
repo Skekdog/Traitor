@@ -8,7 +8,7 @@
 		"Lints/**"
 	],
 	"luau-lsp.ignoreGlobs": [
-		"Lune/Lib/Stubuau/poke/**",
+		"lune/Lib/Stubuau/poke/**",
 		"Ignore/PlayerModule/**",
 		"Lints/**"
 	],
@@ -16,6 +16,6 @@
 	"luau-lsp.sourcemap.rojoProjectFile": "sourcemap.project.json",
 	"mandolin.lintConfigPath": "lint.config.luau",
 	"python.analysis.exclude": [
-		"Lune/**"
+		"lune/**"
 	]
 }
