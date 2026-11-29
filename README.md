@@ -71,10 +71,6 @@ The following also need to be amended:
 - [Badge IDs](./Source/Shared/Monetisation/BadgeIDs.luau)
 - [Gamepass IDs](./Source/Shared/Monetisation/GamepassIDs.luau)
 
-Place IDs and Universe IDs also need to be updated for the [dev suite](./Lune/DevSuite/Build.luau).
-
-Default SDK asset IDs also need to be updated for the [dev suite](./Lune/DevSuite/SDKAssets.luau).
-
 The console is accessible to negative user IDs and also one specific user id (me). To change this, edit [./Source/Shared/DevTools/IsAdmin.luau](./Source/Shared/DevTools/IsAdmin.luau).
 
 ### Activating the Dev Suite
