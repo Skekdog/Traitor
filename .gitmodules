@@ -3,5 +3,5 @@
 	path = Source/Shared/RoundRule
 	url = ../RoundRule
 [submodule "Lune/Lib/Stubuau"]
-	path = Lune/Lib/Stubuau
+	path = lune/Lib/Stubuau
 	url = https://github.com/Skekdog/Stubuau.git
