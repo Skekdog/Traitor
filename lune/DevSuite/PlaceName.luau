@@ -1,3 +1,3 @@
-local config = require("./Config")
+local config = require("@config")
 
-return config.ReadString(config.Root, "file_name") or "game.rbxl"
+return config.file_name

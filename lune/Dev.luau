@@ -6,10 +6,10 @@ local Build = require("@devsuite/Build")
 local fs = require("@lune/fs")
 local datetime = require("@lune/datetime")
 local process = require("@lune/process")
-local config = require("@devsuite/Config")
+local config = require("@config")
 
-local asciiArt = config.ReadString(config.Root, "ascii_art") or ""
-local stylisedName = config.ReadString(config.Root, "stylised_name") or "Game"
+local asciiArt = config.ascii_art
+local stylisedName = config.stylised_name
 
 print()
 print(asciiArt)
@@ -29,7 +29,7 @@ local function populateSDKAssets(optionsTable: DevSuite.Options, assetsTable: Pu
 	end
 
 	for name, id in assetsTable do
-		if typeof(id) == "string" then
+		if typeof(id) == "number" then
 			optionsTable[name] = function(): ()
 				PublishSDKAsset(assetsTable, name)
 			end
@@ -82,7 +82,7 @@ options["Start Developing"] = function(): ()
 		currentRojoProccess = nil
 	end
 
-	Build.Build("Labs")
+	Build.Build(config.dev_place)
 
 	open(PLACE_PATH)
 	currentRojoProccess = process.create("rojo", {"serve", "serve.project.json"})
@@ -90,14 +90,14 @@ end
 
 local publishPlaceOptions: DevSuite.Options = {}
 
-for name: Build.PlaceName in Build.PLACE_IDS do
+for name in config.places do
 	publishPlaceOptions[name] = function(): ()
 		Build.Build(name, true)
 	end
 end
 
 publishPlaceOptions["! All"] = function(): ()
-	for name: Build.PlaceName in Build.PLACE_IDS do
+	for name in config.places do
 		Build.Build(name, true)
 	end
 end

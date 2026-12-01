@@ -11,30 +11,17 @@ local NAME = require("@placename")
 
 local Build = {}
 
-export type PlaceName = "Main" | "Test" | "Labs"
+local config = require("@config")
 
-local config = require("./Config")
-
-local configPlaceIds = config.ReadMap(config.Root, "place_ids")
-local PLACE_IDS: {[PlaceName]: number} = {
-	Main = config.ReadNumber(configPlaceIds, "MainPlace") or 0,
-	Test = config.ReadNumber(configPlaceIds, "TestPlace") or 0,
-	Labs = config.ReadNumber(configPlaceIds, "Labs") or 0,
-}
-
-Build.PLACE_IDS = PLACE_IDS
-
-local configUniverseIds = config.ReadMap(config.Root, "universe_ids")
-local UNIVERSE_IDS = {
-	Main = config.ReadNumber(configUniverseIds, "Main"),
-	Labs = config.ReadNumber(configUniverseIds, "Labs"),
-}
-
-function Build.Build(place: PlaceName, shouldPublish: boolean?): ()
+function Build.Build(placeName: string, shouldPublish: boolean?): ()
 	local API_KEY = Env.APIKEY or error("Missing APIKEY in .env")
-	local placeId = Build.PLACE_IDS[place]
 
-	local universeId = if place == "Labs" then UNIVERSE_IDS.Labs else UNIVERSE_IDS.Main
+	local place = assert(config.places[placeName], `Missing entry for place {placeName} in config.luau`)
+	local placeId = place.id
+
+	local universeName = place.universe
+	local universe = assert(config.universes[universeName], `Missing entry for universe {universeName} in config.luau`)
+	local universeId = universe.id
 
 	local PROJECT_FILE_PATH = "build.project.json"
 
@@ -45,11 +32,13 @@ function Build.Build(place: PlaceName, shouldPublish: boolean?): ()
 			LightingStyle = (roblox :: any).Enum.LightingStyle.Soft, -- no type def exists for Enum, but it does exist
 			PrioritizeLightingQuality = true,
 		},
+
 		Players = {
-			BanningEnabled = place ~= "Labs",
+			BanningEnabled = not universe.is_sandboxed,
 		},
+
 		AssetService = {
-			AllowInsertFreeAssets = place == "Labs",
+			AllowInsertFreeAssets = universe.is_sandboxed,
 		},
 	}
 

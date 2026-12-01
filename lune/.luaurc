@@ -10,6 +10,7 @@
     "lune": "~/.lune/.typedefs/0.11.2/",
     "lib": "./Lib/",
     "devsuite": "./DevSuite/",
-    "placename": "./DevSuite/PlaceName"
+    "placename": "./DevSuite/PlaceName",
+    "config": "../config"
   }
 }

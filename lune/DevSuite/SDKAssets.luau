@@ -8,14 +8,10 @@ local MAPS_PATH = "Assets/Maps"
 local ASSETS_PATH = "Assets/Shared"
 local INTERACTABLES_PATH = "Source/Shared/GameDefinition/Interactables"
 
-local config = require("./Config")
-local configAssets = config.ReadMap(config.Root, "sdk_assets")
+local config = require("@config")
 
 local assets: PublishSDKAsset.AssetsTable = {
 	Map = {
-		TestMap = config.ReadNumber(configAssets, "TestMap") or 0,
-		Facility = config.ReadNumber(configAssets, "Facility") or 0,
-
 		GetPath = function(name: string): string
 			local mapPath = MAPS_PATH .. "/" .. name .. ".rbxm"
 			assert(fs.isFile(mapPath), "Map file not found")
@@ -25,11 +21,6 @@ local assets: PublishSDKAsset.AssetsTable = {
 	},
 
 	Gamemode = {
-		Traitor = config.ReadNumber(configAssets, "Traitor") or 0,
-		Framed = config.ReadNumber(configAssets, "Framed") or 0,
-		Elimination = config.ReadNumber(configAssets, "Elimination") or 0,
-		PropHunt = config.ReadNumber(configAssets, "PropHunt") or 0,
-
 		GetPath = function(name): string
 			local gamemodePath = GAMEMODES_PATH .. "/" .. name
 
@@ -43,11 +34,11 @@ local assets: PublishSDKAsset.AssetsTable = {
 		end
 	},
 
-	Items = config.ReadNumber(configAssets, "Items") or 0,
-	Assets = config.ReadNumber(configAssets, "Assets") or 0,
-	Interactables = config.ReadNumber(configAssets, "Interactables") or 0,
+	Items = config.sdk_assets.items,
+	Assets = config.sdk_assets.assets,
+	Interactables = config.sdk_assets.interactables,
 
-	API = config.ReadNumber(configAssets, "API") or 0,
+	API = config.sdk_assets.api,
 
 	GetPath = function(name): string
 		if name == "Items" then
@@ -68,7 +59,17 @@ local assets: PublishSDKAsset.AssetsTable = {
 		if name == "API" then
 			GenerateAPITypeStubs.RemoveFile()
 		end
-	end
+	end,
 }
+
+for map, id in config.sdk_assets.maps do
+	(assets.Map :: any)[map] = id
+end
+
+for gamemode, id in config.sdk_assets.gamemodes do
+	(assets.Gamemode :: any)[gamemode] = id
+end
+
+print(assets)
 
 return table.freeze(assets)

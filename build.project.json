@@ -44,6 +44,10 @@
         }
       },
 
+      "Config": {
+        "$path": "./config.luau"
+      },
+
       "Remotes": {
         "$className": "Folder",
         "$path": "Remotes"
