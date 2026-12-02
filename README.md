@@ -56,22 +56,18 @@ rokit install
 
 You can find the required tools and their versions in [rokit.toml](./rokit.toml).
 
-### Required Adjustments
+### Required Adjustments for Custom Deployments
+
+There is a [config.luau](./config.luau) file which contains many adjustable variables. These apply to both game builds and the dev suite environment.
 
 A `.env` file should be created:
 
 ```toml
-APIKEY="Key to upload project builds to Roblox"
-UPLOADER_KEY="Admin key for Traitor Uploader to upload default SDK assets"
+PUBLISH_API_KEY="Key to upload project builds to Roblox. Requires universe-places:write permission."
+SDK_UPLOADER_KEY="Admin key for the SDK Uploader to upload default SDK assets"
 ```
 
-The following also need to be amended:
-
-- [Place IDs](./Source/Shared/Places/PlaceIDs.luau)
-- [Badge IDs](./Source/Shared/Monetisation/BadgeIDs.luau)
-- [Gamepass IDs](./Source/Shared/Monetisation/GamepassIDs.luau)
-
-The console is accessible to negative user IDs and also one specific user id (me). To change this, edit [./Source/Shared/DevTools/IsAdmin.luau](./Source/Shared/DevTools/IsAdmin.luau).
+You can create API keys at https://create.roblox.com/dashboard/credentials.
 
 ### Activating the Dev Suite
 
