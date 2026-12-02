@@ -39,7 +39,8 @@ export type Config = {
 	},
 }
 
-local config: Config = table.freeze {
+local config: Config = table.freeze({
+	-- You may add or remove universes as needed
 	universes = {
 		Main = {
 			id = 1031123722,
@@ -52,12 +53,17 @@ local config: Config = table.freeze {
 		},
 	},
 
+	-- You may add or remove other places as needed.
+	-- These show up in settings as other games that players can join,
+	-- or can be joined via console commands.
 	other_places = {
 		Imperium = {
 			id = 110109018598423,
 		},
 	},
 
+	-- You may add or remove places as needed.
+	-- These can be joined in the settings menu or via console commands.
 	places = {
 		Main = {
 			id = 2848381272,
@@ -78,23 +84,37 @@ local config: Config = table.freeze {
 		},
 	},
 
-	dev_place = "labs",
+	-- The configuration used when "Start Developing" is selected in the dev suite
+	dev_place = "Labs",
+
+	-- If enabled, sandboxed universes cannot be joined without a private server
 	sandbox_requires_private_server = true,
 
+	-- Badges are referenced by name in code.
+	-- Removing an entry here will prevent it from being awarded.
 	badges = {
 		["Tester Town"] = 2136698808,
 	},
 
+	-- Gamepasses are referenced by name in code.
+	-- Removing an entry here will prevent tge gamepass from being used.
 	gamepasses = {
 		["Sound Player"] = 1841589925,
 	},
 
+	-- A list of user IDs to grant full admin perms (in the console).
 	admins = {
 		965735486,
 	},
 
+	-- If enabled, negative user IDs will be made admin, but only in Studio.
+	-- Negative user IDs are used when running multiple test clients in Studio.
+	-- Historically they were also assigned to guest accounts.
 	are_negative_user_ids_admin = true,
 
+	-- Maps an SDK asset to its published ID.
+	-- Maps and gamemodes can be added or removed as needed,
+	-- the other assets are special-cased in the dev suite code.
 	sdk_assets = {
 		maps = {
 			TestMap = 109123324659232,
@@ -115,8 +135,13 @@ local config: Config = table.freeze {
 		api = 117390899198330,
 	},
 
+	-- The file name to use when building.
 	file_name = "Traitor.rbxl",
+
+	-- The stylised name to show in various menus.
 	stylised_name = "Traitor!",
+
+	-- Some fun ascii art to show in the dev suite :)
 	ascii_art = [[
 |-----------------------------------------------------------------------|
 |                                                                       |
@@ -129,6 +154,6 @@ local config: Config = table.freeze {
 |                                                                       |
 |-----------------------------------------------------------------------|
 ]],
-}
+})
 
 return config
