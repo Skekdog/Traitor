@@ -41,15 +41,15 @@ for name, place in Config.places do
 	end)
 end
 
-SettingsUI.AddClickButton("View Welcome", "Other", "Traitor!", nil, function()
+SettingsUI.AddClickButton("View Welcome", "Other", Config.stylised_name, nil, function()
 	UIManager.WaitForUI("Welcome"):ToggleVisible(true)
 end)
 
-SettingsUI.AddClickButton("Sound Player", "Other", "Traitor!", nil, function()
+SettingsUI.AddClickButton("Sound Player", "Other", Config.stylised_name, nil, function()
 	UIManager.WaitForUI("Sound Player"):ToggleVisible(true)
 end)
 
-SettingsUI.AddClickButton("Server Browser", "Other", "Traitor!", nil, function()
+SettingsUI.AddClickButton("Server Browser", "Other", Config.stylised_name, nil, function()
 	UIManager.WaitForUI("ServerList"):ToggleVisible(true)
 end)
 

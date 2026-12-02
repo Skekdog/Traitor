@@ -53,7 +53,7 @@ function Build.Build(placeName: string, shouldPublish: boolean?): ()
 
 	fs.writeFile(NAME, result)
 
-	print(`Built {NAME} for {place} place.`)
+	print(`Built {NAME} for {placeName} place.`)
 
 	if not shouldPublish then
 		return

@@ -1,4 +1,5 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Config = require(ReplicatedStorage.Config)
 local PreferredInput = require(ReplicatedStorage.Shared.Controls.PreferredInput)
 local UIManager = require(script.Parent.UILib.UIManager)
 
@@ -134,6 +135,7 @@ PreferredInput.PreferredInput:Connect(function(preferred)
 	end
 end, true)
 
+ui.Object["Welcome!"].Text = "Welcome to " .. Config.stylised_name
 ui:ToggleVisible(true)
 
 return nil
