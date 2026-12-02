@@ -28,8 +28,8 @@ Labs is a separate environment used to create and test custom assets. Data is no
 The `main` branch is the... main development branch. There is also the `ccl` branch - this fully implements the [Luau Character Controller](https://create.roblox.com/docs/characters/character-controller-library), but has not been merged yet due to several Roblox engine bugs:
 
 - [Excessive bounciness](https://devforum.roblox.com/t/-/4754464)
-- [Active UI sinks input](https://devforum.roblox.com/t/-/4678416/6)
-- [Error on Death](https://devforum.roblox.com/t/-/4733823)
+- [Active UI sinks input](https://devforum.roblox.com/t/-/4678416/6) (Appears fixed)
+- [Error on Death](https://devforum.roblox.com/t/-/4733823) (Appears fixed)
 - [Error on Platform Stand](https://devforum.roblox.com/t/-/4757763)
 
 ## Developing
@@ -97,7 +97,7 @@ Traitor has ended up as a project larger than just a game, and as such, there ar
 
 ### Tips
 
-- Development can be substantially sped up using [console commands](https://skekdog.github.io/Traitor-Docs/guides/commands/). Make sure to set up console access, as explained in [Required Adjustments](#required-adjustments).
+- Development can be substantially sped up using [console commands](https://skekdog.github.io/Traitor-Docs/guides/commands/). Make sure to set up console access, as explained in [Required Adjustments](#required-adjustments-for-custom-deployments).
 
 ## Credits
 
