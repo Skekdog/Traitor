@@ -3,6 +3,7 @@ local net = require("@lune/net")
 local process = require("@lune/process")
 local Env = require("@lib/Env")
 local config = require("@config")
+local serde = require("@lune/serde")
 
 local ASSET_PROJECT = [[
 {
@@ -38,24 +39,40 @@ end
 local function PublishAsset(assetId: number, assetName: string, assetPath: string): ()
 	local asset = BuildAsset(assetName, assetPath)
 
-	local request = buffer.create(#asset + 8 + 1)
-	buffer.writef64(request, 0, assetId)
-	buffer.copy(request, 8, buffer.fromstring(asset))
+	local response
+	if assetId == 0 then
+		local request = buffer.fromstring(asset)
 
-	local response = net.request({
-		url = config.sdk_uploader_url .. "assets/",
-		method = "PATCH",
-		headers = {
-			["Content-Type"] = "application/octet-stream",
-			["Authorization"] = "Bearer " .. assert(Env.SDK_UPLOADER_KEY, "Missing SDK_UPLOADER_KEY in .env"),
-		},
-		body = buffer.tostring(request)
-	})
+		response = net.request({
+			url = config.sdk_uploader_url .. "assets/",
+			method = "POST",
+			headers = {
+				["Content-Type"] = "application/octet-stream",
+				["Authorization"] = "Bearer " .. assert(Env.SDK_UPLOADER_KEY, "Missing SDK_UPLOADER_KEY in .env"),
+			},
+			body = buffer.tostring(request),
+		})
+	else
+		local request = buffer.create(#asset + 8 + 1)
+		buffer.writef64(request, 0, assetId)
+		buffer.copy(request, 8, buffer.fromstring(asset))
+
+		response = net.request({
+			url = config.sdk_uploader_url .. "assets/",
+			method = "PATCH",
+			headers = {
+				["Content-Type"] = "application/octet-stream",
+				["Authorization"] = "Bearer " .. assert(Env.SDK_UPLOADER_KEY, "Missing SDK_UPLOADER_KEY in .env"),
+			},
+			body = buffer.tostring(request)
+		})
+	end
 
 	if not response.ok then
 		error(`Failed to upload {assetName} ({assetId}): {response.statusCode} {response.body}`)
 	end
-	print(`Uploaded asset {assetName} ({assetId})`)
+
+	print(`Uploaded asset {assetName} ({if assetId == 0 then serde.decode("json", response.body) else assetId})`)
 end
 
 return PublishAsset

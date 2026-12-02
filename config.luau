@@ -117,16 +117,20 @@ local config: Config = table.freeze({
 	-- Maps an SDK asset to its published ID.
 	-- Maps and gamemodes can be added or removed as needed,
 	-- the other assets are special-cased in the dev suite code.
+
+	-- Set an asset ID to 0 to create a new asset.
+	-- The new asset ID will be output when running Publish SDK Asset
+	-- in the dev suite. You may then update the asset ID here.
 	sdk_assets = {
 		maps = {
 			TestMap = 109123324659232,
 			Facility = 126472909699829,
-			Sukirizoto = 0,
-			Skylands = 0,
-			Shipment = 0,
-			Skeld = 0,
-			Asylum = 0,
-			International = 0,
+			Sukirizoto = 121790724497492,
+			Skylands = 109269001994028,
+			Shipment = 111376337891096,
+			Skeld = 94677942107411,
+			Asylum = 93744135881809,
+			International = 111754873876743,
 		},
 
 		gamemodes = {
@@ -134,7 +138,7 @@ local config: Config = table.freeze({
 			Framed = 139092719483295,
 			Elimination = 81237358985439,
 			PropHunt = 108921425683278,
-			FloodEscape = 0,
+			FloodEscape = 75479763575801,
 		},
 
 		items = 81535955487145,
