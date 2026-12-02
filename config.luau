@@ -121,6 +121,12 @@ local config: Config = table.freeze({
 		maps = {
 			TestMap = 109123324659232,
 			Facility = 126472909699829,
+			Sukirizoto = 0,
+			Skylands = 0,
+			Shipment = 0,
+			Skeld = 0,
+			Asylum = 0,
+			International = 0,
 		},
 
 		gamemodes = {
@@ -128,6 +134,7 @@ local config: Config = table.freeze({
 			Framed = 139092719483295,
 			Elimination = 81237358985439,
 			PropHunt = 108921425683278,
+			FloodEscape = 0,
 		},
 
 		items = 81535955487145,

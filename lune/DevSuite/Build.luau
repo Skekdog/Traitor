@@ -70,7 +70,7 @@ function Build.Build(placeName: string, shouldPublish: boolean?): ()
 	})
 
 	assert(response.ok, `Failed to upload {NAME}: {response.body}`)
-	print(`Uploaded {NAME} with version: {serde.decode("json", response.body).versionNumber} to {place} place.`)
+	print(`Uploaded {NAME} with version: {serde.decode("json", response.body).versionNumber} to {placeName} place.`)
 end
 
 return table.freeze(Build)

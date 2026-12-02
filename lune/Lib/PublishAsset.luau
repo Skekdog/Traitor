@@ -35,11 +35,11 @@ local function BuildAsset(assetName: string, assetPath: string): string
 	return result
 end
 
-local function PublishAsset(assetId: string, assetName: string, assetPath: string): ()
+local function PublishAsset(assetId: number, assetName: string, assetPath: string): ()
 	local asset = BuildAsset(assetName, assetPath)
 
 	local request = buffer.create(#asset + 8 + 1)
-	buffer.writef64(request, 0, tonumber(assetId) or 0)
+	buffer.writef64(request, 0, assetId)
 	buffer.copy(request, 8, buffer.fromstring(asset))
 
 	local response = net.request({
@@ -47,7 +47,7 @@ local function PublishAsset(assetId: string, assetName: string, assetPath: strin
 		method = "PATCH",
 		headers = {
 			["Content-Type"] = "application/octet-stream",
-			["Authorization"] = "Bearer " .. assert(Env.SDK_UPLOADER_KEY, "Please provide the uploader key"),
+			["Authorization"] = "Bearer " .. assert(Env.SDK_UPLOADER_KEY, "Missing SDK_UPLOADER_KEY in .env"),
 		},
 		body = buffer.tostring(request)
 	})

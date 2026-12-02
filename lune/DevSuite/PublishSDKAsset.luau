@@ -15,7 +15,7 @@ local function publish(assetsTable: AssetsTable, assetName: string): ()
 	checkName(assetName)
 
 	local assetId = assetsTable[assetName]
-	assert(typeof(assetId) == "string", "Invalid assets table for asset name: " .. assetName)
+	assert(typeof(assetId) == "number", "Invalid assets table for asset name: " .. assetName)
 
 	PublishAsset(assetId, assetName, assetsTable.GetPath(assetName))
 
