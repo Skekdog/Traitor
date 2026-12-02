@@ -1,9 +1,9 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
-local IsLabs = require(ReplicatedStorage.Shared.Places.IsLabs)
+local ActivePlace = require(ReplicatedStorage.Shared.ActivePlace)
 
-if not IsLabs then
+if not ActivePlace.is_sandboxed then
 	return nil
 end
 
@@ -14,7 +14,7 @@ end
 
 while true do
 	for _, player in Players:GetPlayers() do
-		player:Kick("Create a free private server to join Labs.")
+		player:Kick("Create a free private server to join sandbox.")
 	end
 	task.wait()
 end

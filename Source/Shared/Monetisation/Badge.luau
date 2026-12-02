@@ -2,7 +2,11 @@ local BadgeService = game:GetService("BadgeService")
 
 local Badge = {}
 
-function Badge.Award(badgeId: number, player: Player): ()
+function Badge.Award(badgeId: number?, player: Player): ()
+	if not badgeId then
+		return
+	end
+
 	if Badge.IsOwned(badgeId, player) then
 		return
 	end
@@ -17,7 +21,11 @@ function Badge.Award(badgeId: number, player: Player): ()
 	until success or tries > 3
 end
 
-function Badge.IsOwned(badgeId: number, player: Player): boolean
+function Badge.IsOwned(badgeId: number?, player: Player): boolean
+	if not badgeId then
+		return false
+	end
+
 	local tries = 0
 	local success, result: boolean | string = false, false -- string if errors
 	repeat

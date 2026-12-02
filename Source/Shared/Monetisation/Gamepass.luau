@@ -2,7 +2,11 @@ local MarketplaceService = game:GetService("MarketplaceService")
 
 local Gamepass = {}
 
-function Gamepass.PromptIfNotOwned(gamepassId: number, player: Player): boolean
+function Gamepass.PromptIfNotOwned(gamepassId: number?, player: Player): boolean
+	if not gamepassId then
+		return false
+	end
+
 	local isOwned = Gamepass.IsOwned(gamepassId, player)
 	if not isOwned then
 		MarketplaceService:PromptGamePassPurchase(player, gamepassId)
@@ -11,7 +15,11 @@ function Gamepass.PromptIfNotOwned(gamepassId: number, player: Player): boolean
 	return isOwned
 end
 
-function Gamepass.IsOwned(gamepassId: number, player: Player): boolean
+function Gamepass.IsOwned(gamepassId: number?, player: Player): boolean
+	if not gamepassId then
+		return false
+	end
+
 	return MarketplaceService:UserOwnsGamePassAsync(player.UserId, gamepassId)
 end
 

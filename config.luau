@@ -2,17 +2,23 @@ export type Config = {
 	universes: {[string]: {
 		id: number,
 		is_sandboxed: boolean,
-	}},
+	}?},
 
 	places: {[string]: {
 		id: number,
 		universe: string,
-	}},
+		has_watermark: boolean,
+	}?},
+
+	other_places: {[string]: {
+		id: number,
+	}?},
 
 	dev_place: string,
+	sandbox_requires_private_server: boolean,
 
-	badges: {[string]: number},
-	gamepasses: {[string]: number},
+	badges: {[string]: number?},
+	gamepasses: {[string]: number?},
 	admins: {number},
 
 	are_negative_user_ids_admin: boolean,
@@ -22,8 +28,8 @@ export type Config = {
 	ascii_art: string,
 
 	sdk_assets: {
-		maps: {[string]: number},
-		gamemodes: {[string]: number},
+		maps: {[string]: number?},
+		gamemodes: {[string]: number?},
 
 		items: number,
 		assets: number,
@@ -56,20 +62,24 @@ local config: Config = table.freeze {
 		Main = {
 			id = 2848381272,
 			universe = "Main",
+			has_watermark = false,
 		},
 
 		Test = {
 			id = 70750259318059,
 			universe = "Main",
+			has_watermark = true,
 		},
 
 		Labs = {
 			id = 118757439615813,
 			universe = "Labs",
+			has_watermark = true,
 		},
 	},
 
 	dev_place = "labs",
+	sandbox_requires_private_server = true,
 
 	badges = {
 		["Tester Town"] = 2136698808,

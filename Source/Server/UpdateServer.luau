@@ -2,7 +2,8 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RoundHandler = require(script.Parent.RoundHandler)
 local Message = require(ReplicatedStorage.API.Interface.Message)
-local IsLabs = require(ReplicatedStorage.Shared.Places.IsLabs)
+local Config = require(ReplicatedStorage.Config)
+local ActivePlace = require(ReplicatedStorage.Shared.ActivePlace)
 local SafeTeleport = require(ReplicatedStorage.Shared.Util.SafeTeleport)
 
 local isScheduled = false
@@ -29,7 +30,7 @@ RoundHandler.Round:Connect(function()
 
 	task.wait(1)
 
-	if IsLabs then
+	if ActivePlace.is_sandboxed and Config.sandbox_requires_private_server then
 		for _, player in Players:GetPlayers() do
 			player:Kick("This server has shut down.")
 		end

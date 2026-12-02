@@ -1,15 +1,15 @@
 local AssetService = game:GetService("AssetService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ActivePlace = require(ReplicatedStorage.Shared.ActivePlace)
 local CheckAssetPermission = require(script.Parent.CheckAssetPermission)
-local IsLabs = require(ReplicatedStorage.Shared.Places.IsLabs)
 local GamemodeValidation = require(ReplicatedStorage.Shared.RoundRule.GamemodeValidation)
 local RoundHandler = require(script.Parent.Parent.RoundHandler)
 
 local module = {}
 
 function module.LoadGamemode(assetId: number): ()
-	if not IsLabs then
-		error("Custom gamemodes are only available in Labs.")
+	if not ActivePlace.is_sandboxed then
+		error("Custom gamemodes are only available in sandbox.")
 	end
 
 	CheckAssetPermission(assetId)

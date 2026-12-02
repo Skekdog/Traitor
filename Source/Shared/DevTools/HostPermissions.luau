@@ -2,10 +2,10 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
-local IsLabs = require(ReplicatedStorage.Shared.Places.IsLabs)
+local ActivePlace = require(ReplicatedStorage.Shared.ActivePlace)
 local RelaxedPermissions = require(script.Parent.RelaxedPermissions)
 
-if not IsLabs then
+if not ActivePlace.is_sandboxed then
 	return nil
 end
 

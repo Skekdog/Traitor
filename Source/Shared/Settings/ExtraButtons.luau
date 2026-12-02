@@ -1,11 +1,9 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Config = require(ReplicatedStorage.Config)
 local Settings = require(script.Parent.Settings)
 local UIManager = require(ReplicatedStorage.Shared.Interface.UILib.UIManager)
 local SafeTeleport = require(ReplicatedStorage.Shared.Util.SafeTeleport)
 local ConfirmationPrompt = require(ReplicatedStorage.Shared.Interface.Util.ConfirmationPrompt)
-local IsLabs = require(ReplicatedStorage.Shared.Places.IsLabs)
-local IsTestPlace = require(ReplicatedStorage.Shared.Places.IsTestPlace)
-local PlaceIDs = require(ReplicatedStorage.Shared.Places.PlaceIDs)
 local SettingsUI = require(script.Parent.SettingsUI)
 
 local function promptTeleport(name: string, placeId: number): ()
@@ -18,17 +16,28 @@ local function promptTeleport(name: string, placeId: number): ()
 	end)
 end
 
-SettingsUI.AddClickButton("Imperium", "Other", "Other Games", "Imperium is a Monopoly clone created by yours truly.\nIf you don't have friends to play with, you can play against bots!", function()
-	promptTeleport("Imperium", PlaceIDs.Imperium)
-end)
+for name, place in Config.other_places do
+	assert(place)
 
-if IsTestPlace or IsLabs then
-	SettingsUI.AddClickButton("Main Place", "Other", "Traitor!", "Return to the main place.", function()
-		promptTeleport("Main Place", PlaceIDs.MainPlace)
+	SettingsUI.AddClickButton(name, "Other", "Other Games", nil, function()
+		promptTeleport(name, place.id)
 	end)
-elseif not IsLabs then
-	SettingsUI.AddClickButton("Test Place", "Other", "Traitor!", "Testing place for new features and updates. Things are likely to break, and may impact main game save data. Join at your own risk!", function()
-		promptTeleport("Test Place", PlaceIDs.TestPlace)
+end
+
+for name, place in Config.places do
+	assert(place)
+
+	if game.PlaceId == place.id then
+		continue
+	end
+
+	local universe = Config.universes[place.universe]
+	if not universe or (universe.is_sandboxed and Config.sandbox_requires_private_server) then
+		continue
+	end
+
+	SettingsUI.AddClickButton(name .. " Place", "Other", Config.stylised_name, `Join the {name} place.`, function()
+		promptTeleport(name .. " Place", place.id)
 	end)
 end
 

@@ -2,7 +2,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local ServerStorage = game:GetService("ServerStorage")
-local PlaceIDs = require(ReplicatedStorage.Shared.Places.PlaceIDs)
+local Config = require(ReplicatedStorage.Config)
 local Types = require(ReplicatedStorage.Shared.RoundRule.Types)
 
 local Arguments = {}
@@ -116,8 +116,9 @@ function Arguments.ExactPlayer(str: string?): Player?
 end
 
 const lowerPlaceIds: {[string]: number?} = {}
-for name, id in PlaceIDs :: {[string]: number} do
-	lowerPlaceIds[name:lower()] = id
+for name, place in Config.places do
+	assert(place)
+	lowerPlaceIds[name:lower()] = place.id
 end
 
 function Arguments.Place(str: string?): number?

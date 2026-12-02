@@ -1,8 +1,8 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local StarterGui = game:GetService("StarterGui")
 
+local ActivePlace = require(ReplicatedStorage.Shared.ActivePlace)
 local UIManager = require(ReplicatedStorage.Shared.Interface.UILib.UIManager)
-local PlaceIDs = require(ReplicatedStorage.Shared.Places.PlaceIDs)
 
 require(script.Parent.Welcome)
 require(script.Parent.GameState.CalledToCorpse)
@@ -22,9 +22,9 @@ end
 
 StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Health, false)
 
-if game.PlaceId ~= PlaceIDs.MainPlace then
+if ActivePlace.place.has_watermark then
 	local ui = UIManager.RegisterUI(UIManager.UnregisteredUIs.Watermark) :: UIManager.UI & {Object: typeof(UIManager.UnregisteredUIs.Watermark)}
-	ui.Object.Text = if game.PlaceId == PlaceIDs.TestPlace then "Test Place" else "Labs"
+	ui.Object.Text = ActivePlace.name
 	ui:ToggleVisible(true)
 end
 

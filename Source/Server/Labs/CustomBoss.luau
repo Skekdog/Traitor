@@ -1,14 +1,14 @@
 local AssetService = game:GetService("AssetService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ActivePlace = require(ReplicatedStorage.Shared.ActivePlace)
 local CheckAssetPermission = require(script.Parent.CheckAssetPermission)
 local RoundHandler = require(script.Parent.Parent.RoundHandler)
-local IsLabs = require(ReplicatedStorage.Shared.Places.IsLabs)
 
 local module = {}
 
 function module.LoadBoss(assetId: number): ()
-	if not IsLabs then
-		error("Custom bosses are only available in Labs.")
+	if not ActivePlace.is_sandboxed then
+		error("Custom bosses are only available in sandbox.")
 	end
 
 	CheckAssetPermission(assetId)

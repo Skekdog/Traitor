@@ -2,8 +2,8 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
 local ServerStorage = game:GetService("ServerStorage")
+local Config = require(ReplicatedStorage.Config)
 local Badge = require(ReplicatedStorage.Shared.Monetisation.Badge)
-local BadgeIDs = require(ReplicatedStorage.Shared.Monetisation.BadgeIDs)
 local ProfileManager = require(ServerScriptService.PlayerData.ProfileManager)
 local RoundHandler = require(ServerScriptService.RoundHandler)
 local KarmaManager = require(script.Parent.KarmaManager)
@@ -36,7 +36,7 @@ local function setupPlayer(plr: Player): ()
     loadAttributes(plr)
 	loadProfile(plr)
 
-	Badge.Award(BadgeIDs["Tester Town"], plr)
+	Badge.Award(Config.badges["Tester Town"], plr)
 end
 
 Players.PlayerAdded:Connect(setupPlayer)

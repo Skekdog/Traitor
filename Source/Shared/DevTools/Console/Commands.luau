@@ -8,7 +8,8 @@ local Arguments = require(script.Parent.Arguments)
 local StandardGame = require(ReplicatedStorage.API.StandardGame)
 local Types = require(ReplicatedStorage.API.Types)
 local Map = require(ReplicatedStorage.Shared.RoundRule.Map)
-local IsLabs = require(ReplicatedStorage.Shared.Places.IsLabs)
+local Config = require(ReplicatedStorage.Config)
+local ActivePlace = require(ReplicatedStorage.Shared.ActivePlace)
 
 type ArgumentType = Arguments.ArgumentType
 
@@ -701,8 +702,8 @@ Commands.restart = {
 	Execute = function()
 		local RestartServer = require(ServerScriptService.Util.RestartServer)
 
-		if IsLabs then
-			return "Server restarts are not currently possible in Labs. Try `kick @a` instead."
+		if ActivePlace and Config.sandbox_requires_private_server then
+			return "Server restarts are not currently possible in sandbox. Try `kick @a` instead."
 		end
 
 		RestartServer(5)
@@ -1226,8 +1227,8 @@ Commands.ban = {
 	Execute = function(executor: Player, _, args: Args): string
 		local Ban = require(ServerScriptService.Moderation.Ban)
 
-		if IsLabs then
-			return "Banning is not possible in Labs."
+		if ActivePlace.is_sandboxed then
+			return "Banning is not possible in sandbox."
 		end
 
 		local nameOrId = args[1]
@@ -1294,7 +1295,7 @@ Commands.unban = {
 	Execute = function(_, _, args: Args): string
 		local Ban = require(ServerScriptService.Moderation.Ban)
 
-		if IsLabs then
+		if ActivePlace.is_sandboxed then
 			return "Unbanning is not possible in Labs."
 		end
 

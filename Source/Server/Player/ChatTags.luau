@@ -1,7 +1,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Config = require(ReplicatedStorage.Config)
 local Badge = require(ReplicatedStorage.Shared.Monetisation.Badge)
-local BadgeIDs = require(ReplicatedStorage.Shared.Monetisation.BadgeIDs)
 
 local ChatTags = {}
 
@@ -28,7 +28,7 @@ function ChatTags.GetAvailableTags(player: Player): {string}
 		warn(result)
 	end
 
-	if Badge.IsOwned(BadgeIDs["Tester Town"], player) then
+	if Badge.IsOwned(Config.badges["Tester Town"], player) then
 		table.insert(tags, "Alpha Tester")
 	end
 

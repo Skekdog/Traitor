@@ -1,9 +1,9 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local GetRemote = require(ReplicatedStorage.API.GetRemote)
+local Config = require(ReplicatedStorage.Config)
 local UIManager = require(ReplicatedStorage.Shared.Interface.UILib.UIManager)
 local Gamepass = require(ReplicatedStorage.Shared.Monetisation.Gamepass)
-local GamepassIDs = require(ReplicatedStorage.Shared.Monetisation.GamepassIDs)
 
 local SoundPlayerClient = {}
 
@@ -21,7 +21,7 @@ ui.Object:GetPropertyChangedSignal("Visible"):Connect(function()
 end)
 
 function SoundPlayerClient.TryPlay(id: number): ()
-	if not Gamepass.PromptIfNotOwned(GamepassIDs["Sound Player"], Players.LocalPlayer) then
+	if not Gamepass.PromptIfNotOwned(Config.gamepasses["Sound Player"], Players.LocalPlayer) then
 		return
 	end
 	remote:FireServer(id)

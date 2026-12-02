@@ -451,7 +451,7 @@ local IssueQueue = ProfileService._issue_queue
 local DataStoreService = game:GetService("DataStoreService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
-local IsLabs = require(ReplicatedStorage.Shared.Places.IsLabs)
+local ActivePlace = require(ReplicatedStorage.Shared.ActivePlace)
 
 local PlaceId = game.PlaceId
 local JobId = game.JobId
@@ -469,7 +469,7 @@ local CriticalStateStart = 0 -- os.clock()
 local IsStudio = RunService:IsStudio()
 local IsLiveCheckActive = false
 
-local UseMockDataStore = if (IsStudio and script.Parent) or IsLabs then true else false -- If cloning the script it will not have a parent, because we want to use it in studio
+local UseMockDataStore = if (IsStudio and script.Parent) or ActivePlace.is_sandboxed then true else false -- If cloning the script it will not have a parent, because we want to use it in studio
 local MockDataStore = ProfileService._mock_data_store -- Mock data store used when API access is disabled
 
 local UserMockDataStore = ProfileService._user_mock_data_store -- Separate mock data store accessed via ProfileStore.Mock

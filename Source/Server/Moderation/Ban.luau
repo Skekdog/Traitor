@@ -1,13 +1,13 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local IsLabs = require(ReplicatedStorage.Shared.Places.IsLabs)
+local ActivePlace = require(ReplicatedStorage.Shared.ActivePlace)
 
 const Ban = {}
 
 const KARMA_BAN_DURATION = 3600
 
 function Ban.Temp(player: Player, duration: number, displayReason: string, privateReason: string): ()
-	assert(not IsLabs, "Banning is not possible in labs")
+	assert(not ActivePlace.is_sandboxed, "Banning is not possible in sandbox")
 
 	task.spawn(Players.BanAsync, Players, {
 		UserIds = {player.UserId},
@@ -20,7 +20,7 @@ function Ban.Temp(player: Player, duration: number, displayReason: string, priva
 end
 
 function Ban.Perm(player: Player, displayReason: string, privateReason: string): ()
-	assert(not IsLabs, "Banning is not possible in labs")
+	assert(not ActivePlace.is_sandboxed, "Banning is not possible in sandbox")
 
 	task.spawn(Players.BanAsync, Players, {
 		UserIds = {player.UserId},
@@ -33,13 +33,13 @@ function Ban.Perm(player: Player, displayReason: string, privateReason: string):
 end
 
 function Ban.Karma(player: Player): ()
-	assert(not IsLabs, "Banning is not possible in labs")
+	assert(not ActivePlace.is_sandboxed, "Banning is not possible in sandbox")
 
 	Ban.Temp(player, KARMA_BAN_DURATION, "Your karma is too low.", "Karma ban")
 end
 
 function Ban.Unban(userId: number): ()
-	assert(not IsLabs, "Unbanning is not possible in labs")
+	assert(not ActivePlace.is_sandboxed, "Unbanning is not possible in sandbox")
 
 	task.spawn(Players.UnbanAsync, Players, {
 		UserIds = {userId},

@@ -1,8 +1,8 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Audio = require(ReplicatedStorage.API.Audio)
 local GetRemote = require(ReplicatedStorage.API.GetRemote)
+local Config = require(ReplicatedStorage.Config)
 local Gamepass = require(ReplicatedStorage.Shared.Monetisation.Gamepass)
-local GamepassIDs = require(ReplicatedStorage.Shared.Monetisation.GamepassIDs)
 
 local remote = GetRemote("SoundPlayer", ReplicatedStorage.Remotes.ClientServer)
 
@@ -21,7 +21,7 @@ remote.OnServerEvent:Connect(function(player, id: unknown): ()
 		return
 	end
 
-	if not Gamepass.IsOwned(GamepassIDs["Sound Player"], player) then
+	if not Gamepass.IsOwned(Config.gamepasses["Sound Player"], player) then
 		return
 	end
 

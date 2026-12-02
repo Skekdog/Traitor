@@ -1,8 +1,7 @@
+local ActivePlace = require(script.Parent.ActivePlace)
 require(script.Parent.Util.KickOnVR)
 
-local IsLabs = require(script.Parent.Places.IsLabs)
-
-if IsLabs then
+if ActivePlace.is_sandboxed then
 	while not workspace:GetAttribute("LabsGreenLight") do
 		task.wait()
 	end
