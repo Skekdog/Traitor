@@ -27,6 +27,8 @@ export type Config = {
 	stylised_name: string,
 	ascii_art: string,
 
+	sdk_uploader_url: string,
+
 	sdk_assets: {
 		maps: {[string]: number?},
 		gamemodes: {[string]: number?},
@@ -134,6 +136,9 @@ local config: Config = table.freeze({
 
 		api = 117390899198330,
 	},
+
+	-- The base URL for the uploader. Must end with a slash.
+	sdk_uploader_url = "https://traitor-uploader.gurkz.me/",
 
 	-- The file name to use when building.
 	file_name = "Traitor.rbxl",

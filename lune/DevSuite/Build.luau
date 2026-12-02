@@ -14,8 +14,6 @@ local Build = {}
 local config = require("@config")
 
 function Build.Build(placeName: string, shouldPublish: boolean?): ()
-	local API_KEY = Env.APIKEY or error("Missing APIKEY in .env")
-
 	local place = assert(config.places[placeName], `Missing entry for place {placeName} in config.luau`)
 	local placeId = place.id
 
@@ -58,6 +56,8 @@ function Build.Build(placeName: string, shouldPublish: boolean?): ()
 	if not shouldPublish then
 		return
 	end
+
+	local API_KEY = Env.PUBLISH_API_KEY or error("Missing PUBLISH_API_KEY in .env")
 
 	local response = net.request({
 		url = BASE_URL:gsub("{universeId}", tostring(universeId)):gsub("{placeId}", tostring(placeId)),

@@ -2,6 +2,7 @@ local fs = require("@lune/fs")
 local net = require("@lune/net")
 local process = require("@lune/process")
 local Env = require("@lib/Env")
+local config = require("@config")
 
 local ASSET_PROJECT = [[
 {
@@ -42,11 +43,11 @@ local function PublishAsset(assetId: string, assetName: string, assetPath: strin
 	buffer.copy(request, 8, buffer.fromstring(asset))
 
 	local response = net.request({
-		url = "https://traitor-uploader.gurkz.me/assets/",
+		url = config.sdk_uploader_url .. "assets/",
 		method = "PATCH",
 		headers = {
 			["Content-Type"] = "application/octet-stream",
-			["Authorization"] = "Bearer " .. assert(Env.UPLOADER_KEY, "Please provide the uploader key"),
+			["Authorization"] = "Bearer " .. assert(Env.SDK_UPLOADER_KEY, "Please provide the uploader key"),
 		},
 		body = buffer.tostring(request)
 	})
